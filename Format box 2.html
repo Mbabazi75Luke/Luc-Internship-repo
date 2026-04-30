@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas Shapes</title>
+  <style>
+    canvas {
+      border: 2px dotted #333;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+<h1>WELCOME TO CSS BOX MODEL DESIGN</h1>
+<canvas id="myCanvas" width="900" height="600"></canvas>
+
+
+<script>
+  const canvas = document.getElementById("myCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const baseX = 200;
+  const circleY = 350;
+
+  const circleRadius = 90;
+  const circleX = baseX;
+
+  const rectWidth = 300;
+  const rectHeight = 160;
+
+  const rectX = circleX - rectWidth / 2;
+  const rectY = circleY - circleRadius - rectHeight;
+
+  ctx.fillStyle = "black";
+  ctx.font = "22px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("How to format box model", 450, 60);
+
+  const circleText =
+    "This creates an elliptical visual concept using canvas drawing techniques inside a circle shape.";
+
+  const rectText =
+    "The content box is the innermost area of an element where the actual content, such as text or images, is displayed. You control its size using the width and height properties.";
+
+  ctx.strokeStyle = "black";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(rectX, rectY, rectWidth, rectHeight);
+
+  ctx.beginPath();
+  ctx.setLineDash([8, 6]);
+  ctx.arc(circleX, circleY, circleRadius, 0, Math.PI * 2);
+  ctx.strokeStyle = "black";
+  ctx.stroke();
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(" ");
+    let line = "";
+    let lines = [];
+
+    for (let i = 0; i < words.length; i++) {
+      let testLine = line + words[i] + " ";
+      let testWidth = ctx.measureText(testLine).width;
+
+      if (testWidth > maxWidth && i > 0) {
+        lines.push(line);
+        line = words[i] + " ";
+      } else {
+        line = testLine;
+      }
+    }
+    lines.push(line);
+
+    let startY = y - (lines.length / 2) * lineHeight;
+
+    lines.forEach((l, i) => {
+      ctx.fillText(l.trim(), x, startY + i * lineHeight);
+    });
+  }
+
+  ctx.fillStyle = "black";
+  ctx.font = "14px Arial";
+
+  wrapText(
+    ctx,
+    rectText,
+    rectX + rectWidth / 2,
+    rectY + rectHeight / 2,
+    rectWidth - 20,
+    16
+  );
+
+  ctx.font = "12px Arial";
+
+  wrapText(ctx, circleText, circleX, circleY, 140, 14);
+  ctx.fillStyle = "black";
+  ctx.font = "22px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("This is an Icon", 100, 510);
+
+</script>
+
+</body>
+</html>

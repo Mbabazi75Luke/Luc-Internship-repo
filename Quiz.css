@@ -1,0 +1,62 @@
+
+
+.head{
+    border: 5px solid black;
+    padding: 5px;
+}
+.head h1{
+    color: rgb(0, 0, 0);
+}
+.navigation {
+    color: rgba(0, 0, 0, 0.801);
+    border: 5px solid black;
+    margin: 5px;
+}
+.navigation h1{
+    color: rgb(0, 0, 0);
+    text-align: center;
+}
+.main{
+    width: 300px;
+    height: 450px;
+    color: rgb(0, 0, 0);
+    border: 5px solid black;
+
+}
+.sider{
+    width: 60%;
+    height: 450px;
+    float: right;
+    margin-left: 310px;
+    color :white;
+    border: 5px solid black;
+    margin: 2px;
+    
+}
+.sec-sider{
+    width: 300px;
+    height: 450px;
+    float: right;
+    margin-left: 310px;
+    color: rgb(0, 0, 0);
+    border: 5px solid black;
+    margin: 2px;
+}
+.content{
+    display:flex;
+}
+.content h1{
+    text-align: center;
+    padding-top: 150px;
+}
+.sider h1{
+    color: rgb(0, 0, 0);
+    text-align: center;
+    
+}
+footer{
+    color: rgb(0, 0, 0);
+    border: 5px solid black;
+    
+    text-align: center;
+}
